@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17130f">
+  <meta name="description" content="A mildly suspicious Secret Santa quest for Andreas. Fill in your gift intel and send the scroll to your mysterious benefactor.">
+  <title>The Great Yule Loot Trial — Andreas</title>
+  <style>
+    :root {
+      --night: #17130f;
+      --night2: #211a14;
+      --wood: #3a281d;
+      --paper: #e8d7ad;
+      --paper2: #d7c18e;
+      --ink: #302317;
+      --muted: #715b3d;
+      --gold: #c99a45;
+      --gold-light: #f0d18a;
+      --red: #7d3328;
+      --green: #526647;
+      --line: rgba(91, 61, 30, .34);
+      --shadow: 0 18px 55px rgba(0,0,0,.42);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: #ead9b5;
+      background:
+        radial-gradient(ellipse at 50% -10%, rgba(163,116,48,.22), transparent 44%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.012) 0 1px, transparent 1px 5px),
+        linear-gradient(145deg, #211a14, var(--night) 55%, #100e0b);
+      font-family: Georgia, 'Times New Roman', serif;
+      min-height: 100vh;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .14;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+    }
+    .topbar { max-width: 1100px; margin: auto; padding: 22px 24px 0; display:flex; justify-content:space-between; align-items:center; gap: 12px; color: var(--gold-light); text-transform: uppercase; letter-spacing: .16em; font: 11px/1.5 'Courier New', monospace; }
+    .topbar .seal { display:flex; align-items:center; gap:9px; }
+    .seal-mark { width:27px; height:27px; border:1px solid var(--gold); border-radius:50%; display:grid; place-items:center; color:var(--gold-light); font-size:15px; box-shadow: inset 0 0 0 3px rgba(201,154,69,.13); }
+    .hero { text-align:center; max-width:900px; margin:0 auto; padding:55px 22px 37px; position:relative; }
+    .runes { color:var(--gold); opacity:.85; letter-spacing:.42em; font-size:18px; }
+    .eyebrow { margin:17px 0 13px; font: 11px/1.5 'Courier New', monospace; text-transform:uppercase; letter-spacing:.24em; color:#c8a86c; }
+    h1 { font-size:clamp(38px, 7vw, 75px); line-height:.97; margin:0; color:#f0dba9; text-shadow:0 3px 0 #533d22, 0 8px 25px rgba(0,0,0,.5); font-weight:normal; letter-spacing:-.045em; }
+    h1 span { display:block; font-size:.48em; color:#cba45c; letter-spacing:.13em; text-transform:uppercase; margin-top:17px; }
+    .hero-copy { max-width:620px; margin:23px auto 0; color:#c9b895; font-size:17px; line-height:1.65; }
+    .hero-copy strong { color:#f0d18a; font-weight:normal; font-style:italic; }
+    .hero-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin-top:27px; }
+    .btn { appearance:none; border:1px solid var(--gold); border-radius:3px; background:linear-gradient(#8d6330,#62421f); color:#fff0c8; padding:13px 20px; font: bold 12px 'Courier New', monospace; text-transform:uppercase; letter-spacing:.12em; cursor:pointer; box-shadow:0 4px 0 #302116, 0 8px 18px #0005; transition:transform .15s, filter .15s; }
+    .btn:hover { filter:brightness(1.13); transform:translateY(-2px); }
+    .btn:active { transform:translateY(2px); box-shadow:0 2px 0 #302116; }
+    .btn.secondary { background:rgba(25,20,15,.55); border-color:#80643b; color:#d9c49a; }
+    .page { width:min(940px, calc(100% - 28px)); margin:0 auto 60px; position:relative; }
+    .quest-frame { padding:9px; background:linear-gradient(135deg,#8e6733,#3a281a 22%,#b28a4b 48%,#3b291c 76%,#9b7138); box-shadow:var(--shadow); border-radius:5px; }
+    .parchment { position:relative; overflow:hidden; background:
+      radial-gradient(ellipse at 8% 10%,rgba(255,255,255,.33),transparent 30%),
+      radial-gradient(ellipse at 90% 92%,rgba(126,79,31,.14),transparent 32%),
+      repeating-linear-gradient(0deg,rgba(86,57,27,.025) 0 1px,transparent 1px 4px),
+      linear-gradient(135deg,var(--paper),#eddfbd 48%,var(--paper2));
+      color:var(--ink); padding:clamp(21px,4.3vw,46px); border:1px solid #6f4f29; }
+    .parchment::before,.parchment::after { content:"✥"; position:absolute; color:rgba(114,76,34,.28); font-size:27px; }
+    .parchment::before { top:13px; left:16px; } .parchment::after { bottom:13px; right:16px; }
+    .intro-panel { text-align:center; border-bottom:1px solid var(--line); padding:0 10px 24px; }
+    .section-kicker { color:#805b2b; font: bold 10px 'Courier New',monospace; text-transform:uppercase; letter-spacing:.2em; }
+    h2 { font-weight:normal; margin:9px 0 9px; font-size:clamp(25px,4vw,36px); color:#482f1b; }
+    .intro-panel p { margin:0 auto; max-width:650px; line-height:1.65; color:#624a2d; }
+    .warning { display:inline-block; margin-top:15px; background:#6d3025; color:#f6e5bb; padding:8px 12px; font:10px 'Courier New',monospace; letter-spacing:.08em; transform:rotate(-1deg); box-shadow:2px 3px 0 rgba(43,27,17,.22); }
+    .form-layout { display:grid; grid-template-columns: minmax(0,1fr) 230px; gap:26px; padding-top:27px; }
+    .form-main { min-width:0; }
+    .side { border-left:1px solid var(--line); padding-left:22px; }
+    .side-card { background:rgba(104,75,38,.08); border:1px solid rgba(104,75,38,.28); padding:15px; margin-bottom:15px; }
+    .side-card h3 { margin:0 0 8px; color:#593a20; text-transform:uppercase; letter-spacing:.12em; font: bold 11px 'Courier New',monospace; }
+    .side-card p { margin:0; font-size:13px; line-height:1.55; color:#6a5031; }
+    .progress-shell { height:8px; border:1px solid #8e6d3e; background:#c5ad7f; padding:1px; margin:11px 0 6px; }
+    .progress-fill { width:0; height:100%; background:linear-gradient(90deg,#526647,#8b9b57); transition:width .25s; }
+    .progress-text { font:10px 'Courier New',monospace; color:#71552e; }
+    .side-rune { font-size:34px; text-align:center; color:#8a6939; padding:5px; }
+    .form-section { padding:0 0 24px; margin:0 0 24px; border-bottom:1px dashed rgba(102,72,37,.4); }
+    .form-section:last-child { border-bottom:0; }
+    .section-title { display:flex; align-items:center; gap:11px; margin:0 0 16px; }
+    .section-icon { width:34px; height:34px; border:1px solid #94703d; background:rgba(143,102,47,.1); display:grid; place-items:center; color:#79542a; font-size:17px; flex:none; }
+    .section-title h3 { margin:0; font-size:21px; font-weight:normal; color:#50341f; }
+    .section-title small { display:block; margin-top:3px; color:#806543; font:10px 'Courier New',monospace; letter-spacing:.1em; text-transform:uppercase; }
+    .field { margin:0 0 15px; }
+    label,.field-label { display:block; color:#503820; font-weight:bold; font-size:14px; margin-bottom:6px; }
+    .hint { color:#806b4e; font-weight:normal; font-size:12px; }
+    input[type=text],input[type=number],select,textarea {
+      width:100%; background:rgba(255,250,231,.54); border:1px solid #a68a5d; border-radius:2px; color:#372619; padding:11px 12px; font:14px Georgia,serif; box-shadow:inset 0 1px 3px rgba(73,49,22,.08); outline:none;
+    }
+    input:focus,select:focus,textarea:focus { border-color:#755027; box-shadow:0 0 0 3px rgba(144,105,48,.16); }
+    textarea { min-height:88px; resize:vertical; line-height:1.5; }
+    select { cursor:pointer; }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+    .choices { display:flex; flex-wrap:wrap; gap:8px; }
+    .choice { position:relative; }
+    .choice input { position:absolute; opacity:0; pointer-events:none; }
+    .choice span { display:inline-flex; align-items:center; gap:6px; border:1px solid #a78b5e; background:rgba(255,250,231,.42); padding:8px 10px; font-size:12px; color:#634a2e; cursor:pointer; transition:.15s; }
+    .choice input:checked + span { background:#5a4329; border-color:#5a4329; color:#f2dfb6; box-shadow:inset 0 0 0 1px #b58c4d; }
+    .choice input:focus-visible + span { outline:3px solid rgba(112,78,35,.35); }
+    .slider-note { display:flex; justify-content:space-between; gap:10px; color:#796143; font:10px 'Courier New',monospace; margin-top:6px; }
+    input[type=range] { width:100%; accent-color:#78552d; }
+    .seal-note { margin:15px 0 0; padding:14px; background:rgba(109,48,37,.08); border:1px dashed rgba(109,48,37,.45); color:#65412a; font-size:13px; line-height:1.55; }
+    .submit-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; }
+    .submit-row .btn { flex:1; min-width:170px; }
+    .footer { color:#98815c; text-align:center; font:10px/1.8 'Courier New',monospace; letter-spacing:.1em; padding:22px 12px 35px; text-transform:uppercase; }
+    .toast { position:fixed; z-index:20; left:50%; bottom:20px; transform:translate(-50%,20px); opacity:0; pointer-events:none; background:#e9d8ae; color:#352619; border:2px solid #8c6736; padding:12px 18px; box-shadow:0 8px 25px #0008; font:12px 'Courier New',monospace; transition:.2s; text-align:center; max-width:calc(100% - 30px); }
+    .toast.show { transform:translate(-50%,0); opacity:1; }
+    .privacy { font-size:11px; color:#7a6244; line-height:1.55; margin:13px 0 0; }
+    @media (max-width:760px) { .form-layout { grid-template-columns:1fr; } .side { border-left:0; border-top:1px solid var(--line); padding:20px 0 0; display:grid; grid-template-columns:1fr 1fr; gap:12px; } .side-card { margin:0; } .side-rune { display:none; } }
+    @media (max-width:520px) { .topbar { padding:16px 16px 0; font-size:9px; } .hero { padding-top:39px; } .hero-copy { font-size:15px; } .two-col { grid-template-columns:1fr; gap:0; } .side { grid-template-columns:1fr; } .submit-row { flex-direction:column; } .btn { width:100%; } .parchment { padding:27px 19px; } }
+    @media print { body { background:#fff; color:#000; } .topbar,.hero,.side,.footer,.hero-actions,.submit-row,.privacy { display:none!important; } .page { width:100%; margin:0; } .quest-frame { padding:0; box-shadow:none; background:none; } .parchment { padding:15px; border:0; background:#fff; } .form-section { break-inside:avoid; } input,textarea,select { background:#fff!important; border:0!important; border-bottom:1px solid #999!important; box-shadow:none!important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="seal"><span class="seal-mark">ᛟ</span><span>Northrealm Post · Secret Dispatch</span></div>
+    <div>Classified · Yule Season</div>
+  </header>
+
+  <section class="hero">
+    <div class="runes">ᚠ ᚢ ᚦ &nbsp; ✦ &nbsp; ᚨ ᚱ ᚲ</div>
+    <p class="eyebrow">A festive side quest · For one suspiciously handsome adventurer</p>
+    <h1>The Great Yule<br>Loot Trial<span>Andreas's Secret Santa Scroll</span></h1>
+    <p class="hero-copy">Greetings, brave Andreas. A mysterious benefactor has been assigned to your quest. Before they spend their gold on something truly <strong>questionable</strong>, provide the intel below. Your answers shall guide the gift-giving spirits. Probably.</p>
+    <div class="hero-actions">
+      <button class="btn" onclick="document.getElementById('scroll').scrollIntoView({behavior:'smooth'})">Accept the quest ✦</button>
+      <button class="btn secondary" onclick="showLore()">Read the prophecy</button>
+    </div>
+  </section>
+
+  <main class="page" id="scroll">
+    <div class="quest-frame">
+      <div class="parchment">
+        <div class="intro-panel">
+          <div class="section-kicker">Royal notice · Do not sell to vendor</div>
+          <h2>Hear ye, Andreas!</h2>
+          <p>The annual Yule exchange approaches. Your Secret Santa seeks to acquire a legendary gift, not another grey item with a disappointing stat roll. Complete this scroll with honesty, courage, and only a <em>reasonable</em> amount of loot goblin behaviour.</p>
+          <div class="warning">⚠ WARNING: “I DON'T KNOW, SURPRISE ME” IS NOT A VALID BUILD.</div>
+        </div>
+
+        <div class="form-layout">
+          <form class="form-main" id="giftForm">
+            <section class="form-section">
+              <div class="section-title"><span class="section-icon">⚔</span><div><h3>I. Identify Thy Champion</h3><small>Character sheet</small></div></div>
+              <div class="two-col">
+                <div class="field"><label for="name">Adventurer's name</label><input id="name" name="name" type="text" value="Andreas" required></div>
+                <div class="field"><label for="wowName">WoW character / realm <span class="hint">(optional)</span></label><input id="wowName" name="wowName" type="text" placeholder="Your most legendary alter ego"></div>
+              </div>
+              <div class="field">
+                <span class="field-label">Where does your allegiance lie?</span>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="faction" value="Alliance"><span>🦁 Alliance</span></label>
+                  <label class="choice"><input type="radio" name="faction" value="Horde"><span>🪓 Horde</span></label>
+                  <label class="choice"><input type="radio" name="faction" value="Both / depends on the loot"><span>💰 Whoever has the loot</span></label>
+                  <label class="choice"><input type="radio" name="faction" value="I refuse to answer"><span>🤐 Classified</span></label>
+                </div>
+              </div>
+              <div class="field">
+                <label for="wowFun">What do you enjoy most in World of Warcraft?</label>
+                <select id="wowFun" name="wowFun">
+                  <option value="">Choose your preferred adventure...</option>
+                  <option>Raiding / boss fights</option><option>Mythic+</option><option>PvP / fighting other players</option><option>Mounts, pets & collecting</option><option>Transmog / fashion is the true endgame</option><option>Lore, quests & exploring</option><option>A bit of everything</option><option>Standing in a city pretending to be busy</option>
+                </select>
+              </div>
+            </section>
+
+            <section class="form-section">
+              <div class="section-title"><span class="section-icon">🎁</span><div><h3>II. Desired Loot</h3><small>The important business</small></div></div>
+              <div class="field">
+                <label for="wishlist">List up to three things you'd genuinely love <span class="hint">(links welcome)</span></label>
+                <textarea id="wishlist" name="wishlist" placeholder="1. The legendary thing I've been eyeing...&#10;2. Something I'd use all the time...&#10;3. A wild-card wish..."></textarea>
+              </div>
+              <div class="field">
+                <span class="field-label">Choose your preferred loot categories <span class="hint">(choose as many as you like)</span></span>
+                <div class="choices">
+                  <label class="choice"><input type="checkbox" name="categories" value="Gaming / desk accessories"><span>🎮 Gaming / desk</span></label>
+                  <label class="choice"><input type="checkbox" name="categories" value="WoW / fantasy themed"><span>🐉 WoW / fantasy</span></label>
+                  <label class="choice"><input type="checkbox" name="categories" value="Viking / Norse themed"><span>ᛟ Viking / Norse</span></label>
+                  <label class="choice"><input type="checkbox" name="categories" value="Clothes / accessories"><span>🧥 Clothes / accessories</span></label>
+                  <label class="choice"><input type="checkbox" name="categories" value="Music / band merch"><span>🎵 Music / merch</span></label>
+                  <label class="choice"><input type="checkbox" name="categories" value="Food / snacks / drinks"><span>🍫 Snacks / drinks</span></label>
+                  <label class="choice"><input type="checkbox" name="categories" value="Personal / handmade"><span>🖤 Personal / handmade</span></label>
+                  <label class="choice"><input type="checkbox" name="categories" value="An experience / activity"><span>🗺 Experience</span></label>
+                  <label class="choice"><input type="checkbox" name="categories" value="A complete surprise"><span>🎲 Surprise me</span></label>
+                </div>
+              </div>
+              <div class="field">
+                <label for="dreamGift">One thing you've wanted for ages but never bought yourself</label>
+                <input id="dreamGift" name="dreamGift" type="text" placeholder="Be brave. This is a safe space. Mostly.">
+              </div>
+              <div class="field">
+                <label>What kind of gift would make you happiest?</label>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="giftMood" value="Something useful"><span>Useful</span></label>
+                  <label class="choice"><input type="radio" name="giftMood" value="Something funny"><span>Funny</span></label>
+                  <label class="choice"><input type="radio" name="giftMood" value="Something thoughtful / personal"><span>Thoughtful</span></label>
+                  <label class="choice"><input type="radio" name="giftMood" value="Something impressive / special"><span>Legendary</span></label>
+                  <label class="choice"><input type="radio" name="giftMood" value="A mix of everything"><span>A little of everything</span></label>
+                </div>
+              </div>
+            </section>
+
+            <section class="form-section">
+              <div class="section-title"><span class="section-icon">🛡</span><div><h3>III. Forbidden Curses</h3><small>Things the Santa must avoid</small></div></div>
+              <div class="field"><label for="noThanks">Things you absolutely do NOT want</label><textarea id="noThanks" name="noThanks" placeholder="Things you dislike, already own, or would immediately send to the Auction House..."></textarea></div>
+              <div class="field"><label for="alreadyOwn">What do you already own too much of?</label><input id="alreadyOwn" name="alreadyOwn" type="text" placeholder="The Secret Santa fears accidentally gifting a duplicate."></div>
+              <div class="field"><label for="food">Favourite snacks, treats or drinks <span class="hint">(include allergies / things to avoid)</span></label><textarea id="food" name="food" placeholder="Sweet or salty? Favourite treats? Any allergies or ingredients to avoid?"></textarea></div>
+            </section>
+
+            <section class="form-section">
+              <div class="section-title"><span class="section-icon">🧵</span><div><h3>IV. Armour & Appearance</h3><small>For wearable loot</small></div></div>
+              <div class="two-col">
+                <div class="field"><label for="clothes">Clothing size <span class="hint">(optional)</span></label><input id="clothes" name="clothes" type="text" placeholder="e.g. M / L / XL"></div>
+                <div class="field"><label for="shoe">Shoe size <span class="hint">(optional)</span></label><input id="shoe" name="shoe" type="text" placeholder="e.g. EU 43"></div>
+              </div>
+              <div class="field"><label for="colours">Favourite colours, styles or materials</label><input id="colours" name="colours" type="text" placeholder="Black, leather, dark fantasy, minimal...">
+              </div>
+              <div class="field"><label for="sizingNote">Any extra sizing notes?</label><input id="sizingNote" name="sizingNote" type="text" placeholder="Optional — no armour fitting required. Probably."></div>
+            </section>
+
+            <section class="form-section">
+              <div class="section-title"><span class="section-icon">🍻</span><div><h3>V. Tales from the Tavern</h3><small>The secret intel round</small></div></div>
+              <div class="field"><label for="outside">What do you enjoy outside gaming?</label><textarea id="outside" name="outside" placeholder="Hobbies, music, films, books, places, random obsessions — tell the bard everything..."></textarea></div>
+              <div class="field"><label for="favouriteMusic">Favourite bands, artists or music right now</label><input id="favouriteMusic" name="favouriteMusic" type="text" placeholder="Drop names, playlists or links..."></div>
+              <div class="field"><label for="personal">A small detail that would make a gift feel especially 'you'</label><textarea id="personal" name="personal" placeholder="An inside joke, favourite memory, meaningful symbol, something you've mentioned... "></textarea></div>
+            </section>
+
+            <section class="form-section">
+              <div class="section-title"><span class="section-icon">🪓</span><div><h3>VI. Final Trial</h3><small>Choose your fate</small></div></div>
+              <div class="field">
+                <label for="surprise">How mysterious may the gift be?</label>
+                <input id="surprise" name="surprise" type="range" min="1" max="5" value="3">
+                <div class="slider-note"><span>1 · Give me exact links</span><span>5 · Full mystery box</span></div>
+              </div>
+              <div class="field"><label for="extra">Any final clues for your Secret Santa?</label><textarea id="extra" name="extra" placeholder="This is your last chance to influence the fate of your loot..."></textarea></div>
+              <div class="field">
+                <span class="field-label">How difficult are you to buy gifts for?</span>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="difficulty" value="Easy quest"><span>🟢 Easy quest</span></label>
+                  <label class="choice"><input type="radio" name="difficulty" value="A proper dungeon"><span>🟡 Dungeon</span></label>
+                  <label class="choice"><input type="radio" name="difficulty" value="Final raid boss"><span>🔴 Final raid boss</span></label>
+                </div>
+              </div>
+              <div class="seal-note"><strong>By submitting this scroll,</strong> you swear that your answers are truthful, your wishlist is not 47 pages long, and you will not attempt to identify your Secret Santa through advanced detective work. Odin sees all. Santa sees the browser history.</div>
+            </section>
+
+            <div class="submit-row">
+              <button type="button" class="btn" id="downloadBtn">Seal & download my scroll</button>
+              <button type="button" class="btn secondary" id="copyBtn">Copy answers</button>
+              <button type="button" class="btn secondary" id="printBtn">Print scroll</button>
+            </div>
+            <p class="privacy">Your answers stay in this browser until you download or copy them. This static website does not send anything to the Secret Santa automatically. Download the scroll and send it to them privately. The browser may remember your draft on this device.</p>
+          </form>
+
+          <aside class="side">
+            <div class="side-card">
+              <h3>Quest progress</h3>
+              <p>Your scroll is being prepared for the royal gift-giving council.</p>
+              <div class="progress-shell"><div class="progress-fill" id="progressFill"></div></div>
+              <div class="progress-text" id="progressText">0% · Quest not yet started</div>
+            </div>
+            <div class="side-card">
+              <h3>Official rules</h3>
+              <p>Be honest. Be specific. Links are a blessing. “Anything is fine” is a debuff.</p>
+            </div>
+            <div class="side-card">
+              <h3>Loot goblin warning</h3>
+              <p>Asking for a legendary mount, a new PC and a long weekend in Northrend may affect your Santa's blood pressure.</p>
+            </div>
+            <div class="side-rune">ᛟ ✦ ᚦ</div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">Forged in the Northrealm · Powered by festive suspiciousness · No murlocs were harmed</footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const form = document.getElementById('giftForm');
+    const toast = document.getElementById('toast');
+    const STORAGE_KEY = 'andreas-yule-loot-scroll-v1';
+    let toastTimer;
+
+    function notify(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    function showLore() {
+      alert('THE PROPHECY OF THE MISSING PRESENT\n\nWhen the winter moon is high, a mysterious Santa shall seek the perfect loot. Three clues shall guide them: what you love, what you already own, and what must never be summoned.\n\nIgnore this prophecy at your own risk. The last adventurer who said “surprise me” received a potato.');
+    }
+
+    function getData() {
+      const data = {};
+      const fd = new FormData(form);
+      for (const [key, value] of fd.entries()) {
+        if (key === 'categories') {
+          if (!data.categories) data.categories = [];
+          data.categories.push(value);
+        } else {
+          data[key] = value.trim();
+        }
+      }
+      data.surpriseMeaning = ({'1':'Exact links, please','2':'Mostly clear hints','3':'A balance of hints and mystery','4':'Surprise me, but stay sensible','5':'Full mystery box'})[data.surprise || '3'];
+      data.completedAt = new Date().toLocaleString();
+      return data;
+    }
+
+    function formatAnswers(data) {
+      const labels = {
+        name:'Adventurer', wowName:'WoW character / realm', faction:'Faction', wowFun:'Favourite WoW activity',
+        wishlist:'Wishlist', categories:'Preferred gift categories', dreamGift:'Long-time wish', giftMood:'Gift style',
+        noThanks:'Please do not buy', alreadyOwn:'Already own too much of', food:'Snacks / treats / allergies',
+        clothes:'Clothing size', shoe:'Shoe size', colours:'Colours / style', sizingNote:'Sizing notes',
+        outside:'Interests outside gaming', favouriteMusic:'Music', personal:'Personal gift detail',
+        surpriseMeaning:'Mystery level', extra:'Final clues', difficulty:'Gift-buying difficulty'
+      };
+      let out = 'THE GREAT YULE LOOT TRIAL\nANDREAS — SECRET SANTA SCROLL\n' + '='.repeat(39) + '\n\n';
+      Object.entries(labels).forEach(([key,label]) => {
+        let value = data[key];
+        if (Array.isArray(value)) value = value.join(', ');
+        if (value) out += label.toUpperCase() + '\n' + value + '\n\n';
+      });
+      out += 'Completed: ' + data.completedAt + '\n\nSigned under the watchful eye of Odin.\n';
+      return out;
+    }
+
+    function saveDraft() {
+      const data = getData();
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) { /* storage may be unavailable */ }
+      updateProgress();
+    }
+
+    function restoreDraft() {
+      let saved;
+      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); } catch (e) { saved = null; }
+      if (!saved) return;
+      Object.entries(saved).forEach(([name, value]) => {
+        if (name === 'completedAt' || name === 'surpriseMeaning') return;
+        if (name === 'categories' && Array.isArray(value)) {
+          value.forEach(v => { const el = [...form.querySelectorAll('input[name="categories"]')].find(x => x.value === v); if (el) el.checked = true; });
+          return;
+        }
+        const fields = [...form.elements].filter(el => el.name === name);
+        fields.forEach(el => {
+          if (el.type === 'checkbox' || el.type === 'radio') el.checked = el.value === value;
+          else if (value !== undefined) el.value = value;
+        });
+      });
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const data = getData();
+      const keys = ['wowFun','wishlist','categories','dreamGift','giftMood','noThanks','food','colours','outside','favouriteMusic','personal'];
+      const done = keys.filter(k => Array.isArray(data[k]) ? data[k].length : !!data[k]).length;
+      const pct = Math.round(done / keys.length * 100);
+      document.getElementById('progressFill').style.width = pct + '%';
+      document.getElementById('progressText').textContent = pct + '% · ' + (pct === 0 ? 'Quest not yet started' : pct < 40 ? 'Gathering intel...' : pct < 80 ? 'The scroll takes shape...' : 'Almost legendary!');
+    }
+
+    form.addEventListener('input', saveDraft);
+    form.addEventListener('change', saveDraft);
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+      if (!form.reportValidity()) return;
+      const data = getData();
+      const blob = new Blob([formatAnswers(data)], {type:'text/plain;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Andreas-Secret-Santa-Scroll.txt';
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      notify('Scroll sealed! Send the downloaded file to your Secret Santa.');
+    });
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      if (!form.reportValidity()) return;
+      const text = formatAnswers(getData());
+      try { await navigator.clipboard.writeText(text); notify('Answers copied! Paste them into a message to your Secret Santa.'); }
+      catch (e) { notify('Clipboard unavailable here. Use “Download my scroll” instead.'); }
+    });
+    document.getElementById('printBtn').addEventListener('click', () => { if (form.reportValidity()) window.print(); });
+    restoreDraft();
+    updateProgress();
+  </script>
+</body>
+</html>
